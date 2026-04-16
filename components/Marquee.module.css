@@ -1,0 +1,30 @@
+.marqueeContainer {
+  overflow: hidden;
+  white-space: nowrap;
+  background: linear-gradient(90deg, var(--gold), #e0bf67, var(--gold));
+  color: var(--bg-darker);
+  padding: 12px 0;
+  margin: 3rem 0;
+  box-shadow: 0 0 15px rgba(201, 168, 76, 0.2);
+  position: relative;
+  z-index: 10;
+}
+
+.marqueeContent {
+  display: inline-block;
+  font-family: var(--font-outfit);
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  animation: scrollMarquee 25s linear infinite;
+}
+
+.marqueeContent span {
+  margin: 0 15px;
+}
+
+@keyframes scrollMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } 
+}

@@ -1,0 +1,108 @@
+.homeContainer {
+  padding-top: 80px; /* offset for fixed navbar */
+}
+
+.hero {
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+.heroContent {
+  max-width: 800px;
+  position: relative;
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+.heroHalo {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.heroHalo::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 60%);
+  z-index: -1;
+  filter: blur(25px);
+  animation: pulseHalo 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseHalo {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+}
+
+.heroTitle {
+  font-family: var(--font-playfair);
+  font-size: 4.8rem;
+  line-height: 1.1;
+  font-weight: 400;
+}
+
+.heroTitle em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.heroDesc {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  max-width: 500px;
+  margin-inline: auto;
+}
+
+.ratingBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(20, 20, 20, 0.8);
+  border: 1px solid var(--gold-dim);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+  margin-bottom: 2rem;
+}
+
+.star {
+  color: var(--gold);
+  font-size: 1.2rem;
+  text-shadow: 0 0 8px var(--gold-glow);
+}
+
+.reviews {
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.ctaWrapper {
+  margin-top: 1.5rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .heroTitle {
+      font-size: 3.5rem;
+  }
+}

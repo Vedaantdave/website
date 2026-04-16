@@ -1,0 +1,30 @@
+.perspectiveScene {
+  perspective: 1200px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.float3D {
+  background: linear-gradient(145deg, #161616, #0a0a0a);
+  padding: 4rem;
+  border-radius: 16px;
+  border: 1px solid var(--gold-dim);
+  text-align: center;
+  line-height: 1.8;
+  transform-style: preserve-3d;
+  animation: float3D 12s ease-in-out infinite;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+}
+
+.text3D {
+  transform: translateZ(40px);
+  display: block;
+}
+
+@keyframes float3D {
+  0% { transform: translateY(0) rotateX(2deg) rotateY(0deg) translateZ(0); }
+  25% { transform: translateY(-15px) rotateX(5deg) rotateY(3deg) translateZ(20px); }
+  50% { transform: translateY(5px) rotateX(-2deg) rotateY(-3deg) translateZ(-10px); }
+  75% { transform: translateY(-10px) rotateX(3deg) rotateY(-2deg) translateZ(10px); }
+  100% { transform: translateY(0) rotateX(2deg) rotateY(0deg) translateZ(0); }
+}
